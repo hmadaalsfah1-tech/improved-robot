@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiberx | معرض التصاميم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF8C00; 
+            --bg-body: #f0f2f5;
+            --white: #ffffff;
+            --text-main: #1c1c1e;
+            --text-muted: #6c757d;
+            --border: #e4e6eb;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body { background-color: var(--bg-body); color: var(--text-main); padding-bottom: 120px; }
+        .container { max-width: 480px; margin: 0 auto; padding: 15px; }
+
+        /* --- Header --- */
+        .header-top {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--white); padding: 15px 20px; border-bottom: 1px solid var(--border);
+        }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+        .logo-area i { color: var(--primary); }
+
+        /* --- Hero --- */
+        .hero-banner {
+            background: var(--primary); color: var(--white); padding: 25px 20px;
+            border-radius: 12px; text-align: center; margin: 10px 0 25px;
+            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.3);
+        }
+
+        /* --- Mode Cards --- */
+        .card {
+            background: var(--white); border-radius: 16px; padding: 20px;
+            text-align: center; margin-bottom: 15px; cursor: pointer;
+            border: 2px solid transparent; transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card.active { border-color: var(--primary); background: #fff9f2; }
+        .card i { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+        .card h3 { font-size: 1.3rem; font-weight: 800; }
+
+        /* --- Products Gallery (New) --- */
+        .products-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px;
+        }
+        .product-item {
+            background: var(--white); border-radius: 12px; padding: 10px;
+            border: 2px solid transparent; transition: 0.2s; position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center;
+        }
+        .product-item.selected { border-color: var(--primary); background: #fffcf9; }
+        .product-item img {
+            width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;
+        }
+        .product-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; display: block; }
+        .product-price { color: var(--primary); font-weight: 800; font-size: 1rem; display: block; }
+        .add-btn {
+            background: var(--primary); color: white; border: none; width: 100%;
+            padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; cursor: pointer;
+        }
+
+        /* --- Form Sections --- */
+        .form-section {
+            background: var(--white); border-radius: 16px; padding: 20px;
+            margin-top: 20px; display: none; animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 8px; }
+        .input-field {
+            width: 100%; padding: 12px; border: 1px solid var(--border);
+            border-radius: 10px; font-size: 1rem; background: #fafafa; outline: none;
+        }
+
+        /* --- Footer Nav --- */
+        .footer-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: var(--white); padding: 15px; z-index: 100;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-whatsapp {
+            background: var(--primary); color: white; border: none; width: 100%;
+            max-width: 450px; margin: 0 auto; padding: 15px; border-radius: 12px;
+            font-size: 1.2rem; font-weight: 800; display: flex; align-items: center;
+            justify-content: center; gap: 10px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <div class="logo-area"><i class="fas fa-print"></i> Fiberx</div>
+        <div class="support-btn"><i class="fas fa-headset"></i> الدعم</div>
+    </div>
+
+    <div class="container">
+        
+        <div class="hero-banner">
+            <h2>كل ما يخص الطباعة</h2>
+            <p>مع فايبركس اطبع أفكارك</p>
+        </div>
+
+        <div class="card" id="card-custom" onclick="selectOption('custom')">
+            <i class="fas fa-magic"></i>
+            <h3>عمل تصميم خاص</h3>
+            <p>حوّل خيالك إلى حقيقة</p>
+        </div>
+
+        <div class="card" id="card-ready" onclick="selectOption('ready')">
+            <i class="fas fa-images"></i>
+            <h3>تصاميم جاهزة</h3>
+            <p>تصفح منتجاتنا الحصرية</p>
+        </div>
+
+        <div class="form-section" id="form-container">
+            <div class="input-group">
+                <label>اسم العميل</label>
+                <input type="text" id="cust-name" class="input-field" placeholder="أدخل اسمك الكريم">
+            </div>
+
+            <div id="area-ready" style="display: none;">
+                <label style="font-weight: 800; margin-bottom: 10px; display: block;">اختر المنتج المفضل:</label>
+                <div class="products-grid" id="products-list">
+                    </div>
+                
+                <div class="input-group" style="margin-top: 20px;">
+                    <label>المقاس المطلوب</label>
+                    <select id="ready-size" class="input-field">
+                        <option value="M">Medium (M)</option>
+                        <option value="L">Large (L)</option>
+                        <option value="XL">X-Large (XL)</option>
+                        <option value="XXL">XX-Large (XXL)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="area-custom" style="display: none;">
+                <div class="input-group">
+                    <label>اشرح فكرة الطباعة</label>
+                    <textarea id="custom-desc" class="input-field" rows="3" placeholder="مثال: طباعة لوغو على تيشيرت أبيض..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <button class="btn-whatsapp" onclick="sendOrder()">
+            <i class="fab fa-whatsapp"></i> إرسال الطلب
+        </button>
+    </div>
+
+    <script>
+        // مصفوفة المنتجات - يمكنك تعديل الصور والأسعار من هنا بسهولة
+        const PRODUCTS = [
+            { id: 1, name: "تيشيرت فيبركس أسود", price: "7500 ج.س", img: "https://via.placeholder.com/150/000000/FFFFFF?text=Black+Tshirt" },
+            { id: 2, name: "تيشيرت أوفر سايز أبيض", price: "8500 ج.س", img: "https://via.placeholder.com/150/FFFFFF/000000?text=White+Oversize" },
+            { id: 3, name: "هودي فيبركس شتوي", price: "12000 ج.س", img: "https://via.placeholder.com/150/FF8C00/FFFFFF?text=Orange+Hoodie" },
+            { id: 4, name: "تيشيرت طباعة DTF", price: "9000 ج.س", img: "https://via.placeholder.com/150/333/FFF?text=DTF+Design" }
+        ];
+
+        let currentMode = "";
+        let selectedProduct = null;
+
+        // توليد قائمة المنتجات برمجياً
+        const listDiv = document.getElementById('products-list');
+        PRODUCTS.forEach(prod => {
+            const item = document.createElement('div');
+            item.className = 'product-item';
+            item.id = `prod-${prod.id}`;
+            item.innerHTML = `
+                <img src="${prod.img}" alt="${prod.name}">
+                <span class="product-name">${prod.name}</span>
+                <span class="product-price">${prod.price}</span>
+                <button class="add-btn" onclick="pickProduct(${prod.id})">اختيار</button>
+            `;
+            listDiv.appendChild(item);
+        });
+
+        function selectOption(mode) {
+            currentMode = mode;
+            document.getElementById('card-custom').classList.remove('active');
+            document.getElementById('card-ready').classList.remove('active');
+            document.getElementById('area-custom').style.display = 'none';
+            document.getElementById('area-ready').style.display = 'none';
+            document.getElementById('form-container').style.display = 'block';
+
+            if (mode === 'custom') {
+                document.getElementById('card-custom').classList.add('active');
+                document.getElementById('area-custom').style.display = 'block';
+            } else {
+                document.getElementById('card-ready').classList.add('active');
+                document.getElementById('area-ready').style.display = 'block';
+            }
+        }
+
+        function pickProduct(id) {
+            // إزالة التحديد السابق
+            document.querySelectorAll('.product-item').forEach(el => el.classList.remove('selected'));
+            // إضافة التحديد الجديد
+            document.getElementById(`prod-${id}`).classList.add('selected');
+            selectedProduct = PRODUCTS.find(p => p.id === id);
+        }
+
+        function sendOrder() {
+            const name = document.getElementById('cust-name').value.trim();
+            if (name === "") { alert("الرجاء إدخال اسمك أولاً."); return; }
+            if (currentMode === "") { alert("الرجاء اختيار نوع الطلب."); return; }
+
+            let msg = `*طلب جديد من Fiberx*\n`;
+            msg += `------------------------\n`;
+            msg += `👤 *العميل:* ${name}\n`;
+
+            if (currentMode === 'ready') {
+                if (!selectedProduct) { alert("الرجاء اختيار منتج من المعرض."); return; }
+                const size = document.getElementById('ready-size').value;
+                msg += `🛍️ *المنتج:* ${selectedProduct.name}\n`;
+                msg += `💰 *السعر:* ${selectedProduct.price}\n`;
+                msg += `📏 *المقاس:* ${size}\n`;
+            } else {
+                const desc = document.getElementById('custom-desc').value.trim();
+                msg += `🎨 *الطلب:* تصميم خاص\n`;
+                msg += `📝 *الوصف:* ${desc || 'مذكور في المرفقات'}\n`;
+            }
+
+            const phone = "249118545233";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
